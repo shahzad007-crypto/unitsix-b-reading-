@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 6: Visual Culture - Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Anti-Copy Protection */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        .no-select {
+            pointer-events: none;
+        }
+        input, select {
+            user-select: auto !important;
+            -webkit-user-select: auto !important;
+        }
+        
+        /* Marking Styles */
+        .correct-mark { color: #10b981; font-weight: bold; margin-left: 5px; }
+        .incorrect-mark { color: #ef4444; font-weight: bold; margin-left: 5px; }
+        .feedback { font-size: 0.85rem; color: #4b5563; font-style: italic; display: block; margin-top: 2px; }
+        .hidden { display: none; }
+        input[type="text"]:disabled, select:disabled { background-color: #f3f4f6; color: #1f2937; cursor: not-allowed; border-color: #d1d5db; }
+        .unanswered { border: 2px solid #ef4444 !important; background-color: #fff1f2; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen p-4 md:p-8 font-sans" oncontextmenu="return false">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+        
+        <!-- Header Section -->
+        <header class="bg-indigo-900 text-white p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="text-xl md:text-2xl font-bold uppercase tracking-tight">Preparatory Studies Center</h1>
+                <span class="bg-indigo-800 px-3 py-1 rounded text-xs font-semibold">GE3 - Unit 6</span>
+            </div>
+            <h2 class="text-lg opacity-90 border-b border-indigo-700 pb-2 mb-4">Reading 2: Visual Culture (Pages 136-138)</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-indigo-950/40 p-4 rounded-xl">
+                <div class="space-y-2">
+                    <label class="block text-indigo-300 text-[10px] uppercase font-bold">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Full Name" class="w-full p-2 rounded text-slate-900 outline-none focus:ring-2 focus:ring-yellow-400 transition-all">
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-indigo-300 text-[10px] uppercase font-bold">Group / Date</label>
+                    <input type="text" id="studentGroup" placeholder="Group & Date" class="w-full p-2 rounded text-slate-900 outline-none focus:ring-2 focus:ring-yellow-400 transition-all">
+                </div>
+                <div class="md:col-span-2 mt-2 pt-2 border-t border-indigo-700 flex justify-between items-center">
+                    <span class="text-indigo-200 font-medium italic">Learning Outcomes: 1, 2, 3, 4, 5, 7, 8, 9</span>
+                    <div id="liveScore" class="font-bold text-yellow-400 text-lg">SCORE: -- / 25</div>
+                </div>
+            </div>
+        </header>
+
+        <form id="quizForm" class="p-6 space-y-10" autocomplete="off">
+            
+            <!-- Section 1: Headings (Q1-5) -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-indigo-900 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">Matching Headings</h3>
+                </div>
+                <p class="text-sm text-slate-500 mb-4 italic">Choose a suitable title (1-5) for paragraphs C-G.</p>
+                <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100 mb-6 grid grid-cols-1 md:grid-cols-2 gap-2 text-sm font-medium text-indigo-900">
+                    <p>1. The significance of shapes</p>
+                    <p>2. Use of varied visuals for similar stories</p>
+                    <p>3. Differences in visuals and views</p>
+                    <p>4. The varied meanings of colors</p>
+                    <p>5. The role of orientation</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center justify-between p-2 border rounded">
+                        <label class="text-sm">Paragraph C =</label>
+                        <select name="q1" data-answer="3" class="border p-1 rounded w-20 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between p-2 border rounded">
+                        <label class="text-sm">Paragraph D =</label>
+                        <select name="q2" data-answer="4" class="border p-1 rounded w-20 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between p-2 border rounded">
+                        <label class="text-sm">Paragraph E =</label>
+                        <select name="q3" data-answer="5" class="border p-1 rounded w-20 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between p-2 border rounded">
+                        <label class="text-sm">Paragraph F =</label>
+                        <select name="q4" data-answer="1" class="border p-1 rounded w-20 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between p-2 border rounded">
+                        <label class="text-sm">Paragraph G =</label>
+                        <select name="q5" data-answer="2" class="border p-1 rounded w-20 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: T/F/NG (Q6-10) -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-indigo-900 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">TRUE / FALSE / NOT GIVEN</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-sm text-slate-700">6. We usually associate words with language.</span>
+                        <select name="q6" data-answer="T" class="border p-1 rounded w-32 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-sm text-slate-700">7. Both audio and visuals are part of communication.</span>
+                        <select name="q7" data-answer="T" class="border p-1 rounded w-32 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-sm text-slate-700">8. Red in western culture has negative meaning.</span>
+                        <select name="q8" data-answer="F" class="border p-1 rounded w-32 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-sm text-slate-700">9. Culture does not influence shapes in visual information.</span>
+                        <select name="q9" data-answer="F" class="border p-1 rounded w-32 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-2">
+                        <span class="text-sm text-slate-700">10. Rounded corners in typography are more acceptable among western cultures.</span>
+                        <select name="q10" data-answer="T" class="border p-1 rounded w-32 outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">-</option><option value="T">TRUE</option><option value="F">FALSE</option><option value="NG">NOT GIVEN</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Gap Fill (Q11-15) -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-indigo-900 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">Summary Completion</h3>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-[10px] font-bold uppercase text-yellow-900">
+                    <span>differences</span><span>observed</span><span>believes</span><span>varies</span><span>culture</span><span>outcome</span><span>emphasize</span>
+                </div>
+                <div class="leading-loose text-slate-800 bg-slate-50 p-6 border rounded-xl shadow-inner text-sm">
+                    There are different factors that influence design. Cultural 11. 
+                    <input type="text" name="q11" data-answer="differences" class="border-b border-indigo-300 w-24 text-center outline-none bg-transparent focus:border-indigo-600"> 
+                    are believed to be an influence. It has been 12. 
+                    <input type="text" name="q12" data-answer="observed" class="border-b border-indigo-300 w-24 text-center outline-none bg-transparent focus:border-indigo-600"> 
+                    by a Brazilian designer who works in New York. Sports reporting 13. 
+                    <input type="text" name="q13" data-answer="varies" class="border-b border-indigo-300 w-24 text-center outline-none bg-transparent focus:border-indigo-600"> 
+                    in both Brazil and the United States. Moreover, he 14. 
+                    <input type="text" name="q14" data-answer="believes" class="border-b border-indigo-300 w-24 text-center outline-none bg-transparent focus:border-indigo-600"> 
+                    that contrary to Brazilians, Americans are really into data. Thus, the 15. 
+                    <input type="text" name="q15" data-answer="outcome" class="border-b border-indigo-300 w-24 text-center outline-none bg-transparent focus:border-indigo-600"> 
+                    is reliant on infographics.
+                </div>
+            </section>
+
+            <!-- Section 4: Multiple Choice (Q16-20) -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-indigo-900 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">4</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">Multiple Choice</h3>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-sm font-medium mb-2">16. Adonis Durado states that there is a huge ___________ of orientation.</p>
+                        <select name="q16" data-answer="C" class="border p-2 rounded w-full md:w-auto outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">Select</option>
+                            <option value="A">A. variety</option>
+                            <option value="B">B. similarity</option>
+                            <option value="C">C. emphasis</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium mb-2">17. Al Jazeera Arabic presents a strong visual communication through its intense ___________.</p>
+                        <select name="q17" data-answer="C" class="border p-2 rounded w-full md:w-auto outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">Select</option>
+                            <option value="A">A. font shape of the text</option>
+                            <option value="B">B. background and color of the image</option>
+                            <option value="C">C. typography of the Arabic alphabet</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium mb-2">18. Alberto Lucas López identifies __________ between Chinese characters and visual choices.</p>
+                        <select name="q18" data-answer="C" class="border p-2 rounded w-full md:w-auto outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">Select</option>
+                            <option value="A">A. Preferences</option>
+                            <option value="B">B. Differences</option>
+                            <option value="C">C. Parallelism</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium mb-2">19. It is thought that Chinese visuals are strongly influenced by ___________.</p>
+                        <select name="q19" data-answer="B" class="border p-2 rounded w-full md:w-auto outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">Select</option>
+                            <option value="A">A. many elements</option>
+                            <option value="B">B. Chinese writing</option>
+                            <option value="C">C. visual cultures</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium mb-2">20. Who remarks that what we perceive as incorrect is in contrast with our perspective of clear structures?</p>
+                        <select name="q20" data-answer="C" class="border p-2 rounded w-full md:w-auto outline-none focus:ring-2 focus:ring-indigo-400">
+                            <option value="">Select</option>
+                            <option value="A">A. Durado</option>
+                            <option value="B">B. López</option>
+                            <option value="C">C. Antonopoulos</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Short Answer (Q21-25) -->
+            <section>
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="bg-indigo-900 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">5</span>
+                    <h3 class="text-lg font-bold text-slate-800 uppercase">Short Answer</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm">21. Cultural ____________ influence the amount and type of infographics preferred.</label>
+                        <input type="text" name="q21" data-answer="preferences" class="border p-2 rounded w-full md:w-64 outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm">22. Which color was preferred for the business section of a newspaper in South Africa?</label>
+                        <input type="text" name="q22" data-answer="blue" class="border p-2 rounded w-full md:w-64 outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm">23. Where is Al Jazeera English news publication based?</label>
+                        <input type="text" name="q23" data-answer="Doha" class="border p-2 rounded w-full md:w-64 outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm">24. What could be clearly seen between Chinese characters and visual preferences?</label>
+                        <input type="text" name="q24" data-answer="parallelism" class="border p-2 rounded w-full md:w-64 outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                    <div class="flex flex-col space-y-1">
+                        <label class="text-sm">25. Who believes that in contrary to Brazilians, the Americans are into data?</label>
+                        <input type="text" name="q25" data-answer="Lopez" class="border p-2 rounded w-full md:w-64 outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Section -->
+            <div class="flex flex-col items-center py-10 border-t border-slate-100 space-y-4">
+                <div id="errorMsg" class="hidden text-red-600 font-bold bg-red-50 px-6 py-2 rounded-full border border-red-200 shadow-sm animate-pulse">
+                    Please answer all questions before submitting.
+                </div>
+                <button type="button" id="submitBtn" class="bg-indigo-900 hover:bg-indigo-950 text-white font-bold py-4 px-16 rounded-full shadow-lg transition-all active:scale-95 uppercase tracking-widest text-lg">
+                    Submit Final Answers
+                </button>
+                
+                <div id="resultBox" class="hidden mt-8 text-center bg-indigo-50 border-2 border-indigo-900 p-8 rounded-2xl w-full max-w-sm shadow-2xl scale-110 transition-transform">
+                    <h5 class="text-xl font-bold text-indigo-900 mb-2 uppercase">Assessment Result</h5>
+                    <div id="finalScore" class="text-6xl font-black text-indigo-800 my-4 italic tracking-tighter">0 / 25</div>
+                    <div id="finalGrade" class="text-lg font-bold text-indigo-500 uppercase">Grade: 0%</div>
+                    <p class="text-slate-400 mt-6 text-xs italic">Score revealed. Inputs are now locked.</p>
+                </div>
+            </div>
+        </form>
+
+        <footer class="bg-slate-50 p-6 text-center text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em]">
+            Visual Culture Interactive Assessment - PSC
+        </footer>
+    </div>
+
+    <script>
+        // Anti-Cheat: Disable certain key combinations
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'p')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        const quizForm = document.getElementById('quizForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultBox = document.getElementById('resultBox');
+        const finalScoreText = document.getElementById('finalScore');
+        const finalGradeText = document.getElementById('finalGrade');
+        const liveScore = document.getElementById('liveScore');
+        const errorMsg = document.getElementById('errorMsg');
+
+        submitBtn.addEventListener('click', () => {
+            const inputs = quizForm.querySelectorAll('input[name^="q"], select[name^="q"]');
+            let answered = 0;
+            let score = 0;
+            const total = 25;
+
+            // Reset unanswered styles
+            inputs.forEach(i => i.classList.remove('unanswered'));
+
+            inputs.forEach(input => {
+                const val = input.value.trim().toLowerCase();
+                if (val !== "") {
+                    answered++;
+                } else {
+                    input.classList.add('unanswered');
+                }
+            });
+
+            if (answered < total) {
+                errorMsg.classList.remove('hidden');
+                errorMsg.innerText = `Please answer all questions. (${total - answered} remaining)`;
+                errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // Logic for scoring
+            errorMsg.classList.add('hidden');
+            inputs.forEach(input => {
+                const val = input.value.trim().toLowerCase();
+                const correct = input.dataset.answer.toLowerCase();
+                
+                // Allow fuzzy match for text inputs (e.g. "Lopez" vs "Alberto Lucas Lopez")
+                if (val === correct || (correct.length > 3 && val.includes(correct)) || (val.length > 3 && correct.includes(val))) {
+                    score++;
+                }
+                input.disabled = true;
+            });
+
+            // UI Final State
+            const percentage = Math.round((score / total) * 100);
+            finalScoreText.innerText = `${score} / ${total}`;
+            finalGradeText.innerText = `Grade: ${percentage}%`;
+            liveScore.innerText = `SCORE: ${score} / ${total}`;
+            resultBox.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+            
+            document.getElementById('studentName').disabled = true;
+            document.getElementById('studentGroup').disabled = true;
+
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
